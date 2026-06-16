@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "start": "node backend/server.js",
+    "start:3001": "PORT=3001 node backend/server.js",
+    "start:3002": "PORT=3002 node backend/server.js"
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Time Perception Experiment</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="setup-screen" class="screen active" aria-labelledby="setup-title">
+        <div class="panel">
+          <p class="eyebrow">Pilot Study</p>
+          <h1 id="setup-title">Time Perception Experiment</h1>
+          <div class="setup-spacer" aria-hidden="true"></div>
+
+          <form id="setup-form" class="setup-form">
+            <label>
+              Participant ID
+              <input id="participant-id" name="participantId" autocomplete="off" placeholder="P001">
+            </label>
+
+            <label>
+              Trial count
+              <select id="trial-count" name="trialCount">
+                <option value="12">12 pilot trials</option>
+                <option value="24" selected>24 study trials</option>
+                <option value="36">36 extended trials</option>
+              </select>
+            </label>
+
+            <button type="submit" class="primary-action">Start experiment</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="trial-screen" class="screen experiment-screen" aria-live="polite">
+        <header class="trial-header">
+          <div>
+            <p class="eyebrow">Trial</p>
+            <h2><span id="trial-number">1</span>/<span id="trial-total">24</span></h2>
+            <span id="condition-label" class="condition-label">Normal</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </header>
+
+        <div class="trial-instructions">
+          <strong>Task:</strong> First look at the plus sign to focus your attention. Then watch the circle carefully. On memory trials, remember the 4-digit number while estimating the circle duration.
+        </div>
+
+        <div id="stage" class="stage">
+          <div id="memory-cue" class="memory-cue" hidden></div>
+          <div id="fixation" class="fixation" hidden>+</div>
+          <div id="stimulus" class="stimulus" hidden></div>
+          <p id="stage-message" class="stage-message">Get ready</p>
+        </div>
+
+        <form id="response-form" class="response-form" hidden>
+          <label>
+            How long did the circle stay visible?
+            <input id="estimate-input" type="number" min="100" max="10000" step="50" inputmode="numeric" placeholder="Example: 1500" required>
+          </label>
+          <label id="memory-response-group" hidden>
+            What 4-digit number did you remember?
+            <input id="memory-response-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Example: 4827">
+          </label>
+          <button type="submit" class="primary-action">Submit estimate</button>
+        </form>
+      </section>
+
+      <section id="results-screen" class="screen" aria-labelledby="results-title">
+        <div class="panel wide">
+          <p class="eyebrow">Session Complete</p>
+          <h1 id="results-title">Results Summary</h1>
+
+          <div class="metrics">
+            <div>
+              <span class="metric-value" id="metric-trials">0</span>
+              <span class="metric-label">trials</span>
+            </div>
+            <div>
+              <span class="metric-value" id="metric-mean-error">0 ms</span>
+              <span class="metric-label">mean error</span>
+            </div>
+            <div>
+              <span class="metric-value" id="metric-mean-absolute-error">0 ms</span>
+              <span class="metric-label">mean absolute error</span>
+            </div>
+            <div>
+              <span class="metric-value" id="metric-memory-accuracy">0%</span>
+              <span class="metric-label">memory accuracy</span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="results-chart" width="960" height="320" aria-label="Estimated and actual durations by trial"></canvas>
+          </div>
+
+          <div class="actions">
+            <button id="download-csv" class="primary-action" type="button">Download CSV</button>
+            <button id="download-json" class="secondary-action" type="button">Download JSON</button>
+            <button id="restart" class="secondary-action" type="button">Run again</button>
+          </div>
+          <p id="save-status" class="save-status" role="status">Saving session to dataset...</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

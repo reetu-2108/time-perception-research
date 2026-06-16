@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Pilot Study v1</p>
+          <h1>Research Dashboard</h1>
+          <p id="data-source" class="lede compact">Loading dataset summary...</p>
+        </div>
+        <a class="secondary-action link-action" href="/">Run experiment</a>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Research metrics">
+        <article class="metric-card">
+          <span class="metric-value" id="participant-count">0</span>
+          <span class="metric-label">participants</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-value" id="trial-count">0</span>
+          <span class="metric-label">total trials</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-value" id="normal-mae">n/a</span>
+          <span class="metric-label">normal MAE</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-value" id="load-mae">n/a</span>
+          <span class="metric-label">memory-trial MAE</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-value" id="memory-accuracy">n/a</span>
+          <span class="metric-label">memory accuracy</span>
+        </article>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <h2>Condition Comparison</h2>
+          <p>Mean error shows bias. Mean absolute error shows accuracy.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="condition-chart" width="960" height="340" aria-label="Condition comparison chart"></canvas>
+        </div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <h2>Recent Sessions</h2>
+          <p>Latest saved participant sessions detected by the backend.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Participant</th>
+                <th>Trials</th>
+                <th>Started</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="recent-sessions"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
